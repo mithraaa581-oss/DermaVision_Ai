@@ -1,0 +1,254 @@
+{% extends "base.html" %}
+{% block title %}DERMAVISIONAI — Product Recommendations{% endblock %}
+
+{% block content %}
+<div class="recommendations-page">
+  <section class="hero-section" aria-labelledby="heroHeading">
+    <div class="hero-stage">
+      <img id="heroBgImage" src="{{ url_for('static', filename='img/hero-stage.jpg') }}" alt="DermaVisionAI luxury skincare cream jar with white botanical blossoms on warm champagne silk" class="hero-stage-img" />
+      <div class="hero-left-veil" aria-hidden="true"></div>
+
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow-row">
+            <span class="eyebrow-text">PERSONALIZED SKINCARE, REIMAGINED</span>
+            <span class="eyebrow-line" aria-hidden="true"></span>
+          </div>
+
+          <h1 id="heroHeading" class="hero-title">Skincare,<br /><em>considered.</em></h1>
+
+          <p class="hero-subtitle">
+            Discover products selected around your skin profile, preferences and the ritual you want to create.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#curated-edit" class="btn btn-espresso">
+              <span>Explore Recommendations</span>
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
+
+          <div class="hero-pledge">
+            <span class="pledge-star" aria-hidden="true">&#10022;</span>
+            <div>
+              <strong>Personal care, with intention</strong>
+              <span><em>Skin first. Always verified.</em></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-right-column">
+          <div class="art-callout">
+            <div class="art-kicker">
+              <span>THE ART OF SKINCARE</span>
+              <span class="art-line" aria-hidden="true"></span>
+            </div>
+            <p class="art-quote" id="heroArtQuote">Measured in moments,<br />not steps.</p>
+          </div>
+
+          <div class="hero-slider-controls" aria-label="Hero showcase slides">
+            <span class="slide-index" id="heroSlideCounter">01 / 03</span>
+            <button type="button" class="slider-circle-btn" id="prevSlideBtn" aria-label="Previous slide">&larr;</button>
+            <button type="button" class="slider-circle-btn" id="nextSlideBtn" aria-label="Next slide">&rarr;</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container approach-wrapper">
+      <div class="approach-bar" aria-label="The DermaVisionAI Approach">
+        <div class="approach-lead">
+          <span class="approach-kicker">THE DERMAVISIONAI APPROACH</span>
+          <h2 class="approach-title">Care, with<br /><em>consideration.</em></h2>
+        </div>
+
+        <div class="approach-grid">
+          <div class="approach-pillar">
+            <span class="pillar-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+                <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+              </svg>
+            </span>
+            <div>
+              <h3>Skin-led</h3>
+              <p>Guided by your own analysis</p>
+            </div>
+          </div>
+
+          <div class="approach-pillar">
+            <span class="pillar-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M6 3h12l4 6-10 13L2 9Z"/>
+                <path d="M11 3 8 9l4 13 4-13-3-6"/>
+                <path d="M2 9h20"/>
+              </svg>
+            </span>
+            <div>
+              <h3>Thoughtfully selected</h3>
+              <p>Matched to your preferences</p>
+            </div>
+          </div>
+
+          <div class="approach-pillar">
+            <span class="pillar-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                <path d="m9 12 2 2 4-4"/>
+              </svg>
+            </span>
+            <div>
+              <h3>Source-conscious</h3>
+              <p>Product details from verified sources</p>
+            </div>
+          </div>
+
+          <div class="approach-pillar">
+            <span class="pillar-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/>
+                <path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/>
+                <path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/>
+              </svg>
+            </span>
+            <div>
+              <h3>Your budget</h3>
+              <p>Options across price ranges</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="workspace-section" id="curated-edit" aria-labelledby="curatedHeading">
+    <div class="container">
+      <div class="workspace-grid">
+        <div class="profile-column">
+          <div class="skin-profile-card" id="skinAnalysisContainer">
+            <p class="soft-note">Reading your profile…</p>
+          </div>
+
+          <a href="#brand-directory" class="view-all-pill" id="viewAllRecsBtn">
+            <span>View all recommendations</span>
+            <span class="pill-arrow" aria-hidden="true">&rarr;</span>
+          </a>
+        </div>
+
+        <div class="curation-column">
+          <div class="curation-top">
+            <div class="curation-heading-block">
+              <span class="eyebrow-text">A SELECTION, NOT A SUGGESTION LIST</span>
+              <div class="title-rule-row">
+                <h2 id="curatedHeading" class="curated-title">Curated for your skin</h2>
+                <span class="title-rule" aria-hidden="true"></span>
+              </div>
+              <p class="curated-subtitle">Thoughtful recommendations, matched to your profile and preferences.</p>
+            </div>
+
+            <div class="budget-filter-group" role="group" aria-label="Budget filter">
+              <button type="button" class="filter-pill active" data-budget="all"><span aria-hidden="true">&#9733;</span> All</button>
+              <button type="button" class="filter-pill" data-budget="Affordable"><span aria-hidden="true">&#9671;</span> Affordable</button>
+              <button type="button" class="filter-pill" data-budget="Moderate"><span aria-hidden="true">&#10022;</span> Moderate</button>
+              <button type="button" class="filter-pill" data-budget="Premium"><span aria-hidden="true">&#9734;</span> Premium</button>
+            </div>
+          </div>
+
+          <div class="search-panel">
+            <input type="search" id="productSearchInput" class="luxury-search-input" placeholder="Search a brand, product, or ingredient…" aria-label="Search brands and products" autocomplete="off" />
+            <select id="categoryFilterSelect" class="luxury-category-select" aria-label="Filter products by type">
+              <option value="all">All product types</option>
+              <option value="Cleanser">Cleansers</option>
+              <option value="Serum">Serums</option>
+              <option value="Moisturizer">Moisturizers</option>
+              <option value="Sunscreen">Sunscreens</option>
+            </select>
+            <span class="match-counter" id="resultsMeta">Loading…</span>
+          </div>
+          <p class="search-hint">Search matches the curated shelf and the full Top 100 brand directory below.</p>
+
+          <div class="curated-shelf">
+            <div class="product-cards-grid" id="productGrid" aria-live="polite"></div>
+            <div class="empty-shelf-state hidden" id="emptyStateContainer" role="status"></div>
+          </div>
+
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;">
+            <button type="button" class="filter-pill" id="routineDrawerToggle">
+              <span aria-hidden="true">&#10022;</span> Routine bag · <span id="selectionCount">0</span>
+            </button>
+            <a href="{{ url_for('routine_page') }}" class="filter-pill" style="text-decoration:none;">Go to my routine &rarr;</a>
+          </div>
+        </div>
+      </div>
+
+      <section class="brand-directory" id="brand-directory" aria-labelledby="brandDirectoryHeading">
+        <div class="brand-directory-head">
+          <div>
+            <span class="eyebrow-text">SKINCARE &middot; FACE CARE &middot; BEAUTY</span>
+            <h2 class="brand-directory-title" id="brandDirectoryHeading">The Top 100 <em>brand edit.</em></h2>
+            <p class="brand-directory-sub">
+              Every brand from the reference edit is stored here with its shelf categories. Search any brand above and it appears instantly.
+            </p>
+          </div>
+          <span class="match-counter" id="brandResultsMeta">Loading brands…</span>
+        </div>
+
+        <div class="brand-filter-row" role="group" aria-label="Brand category filter">
+          <button type="button" class="filter-pill active" data-brand-category="all">All brands</button>
+          <button type="button" class="filter-pill" data-brand-category="Skincare">Skincare</button>
+          <button type="button" class="filter-pill" data-brand-category="Face Care">Face Care</button>
+          <button type="button" class="filter-pill" data-brand-category="Beauty">Beauty</button>
+        </div>
+
+        <div class="collection-legend" aria-label="Editorial collections">
+          <span><i class="legend-dot natural" aria-hidden="true"></i>Natural &amp; Herbal Leaders</span>
+          <span><i class="legend-dot science" aria-hidden="true"></i>Science-Backed Brands</span>
+          <span><i class="legend-dot popular" aria-hidden="true"></i>Popular Consumer Favorites</span>
+        </div>
+
+        <div class="brand-grid" id="brandGrid" aria-live="polite"></div>
+        <div style="text-align:center;margin-top:16px;">
+          <button type="button" class="ghost-button hidden" id="showMoreBrandsBtn">Show all brands</button>
+        </div>
+      </section>
+    </div>
+  </section>
+</div>
+
+<div class="modal-backdrop hidden" id="productModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalProductTitle">
+  <div class="modal-panel">
+    <button type="button" class="modal-close-btn" id="closeProductModalBtn" aria-label="Close product details">&times;</button>
+    <div id="productModalBody"></div>
+  </div>
+</div>
+
+<aside class="routine-drawer hidden" id="routineDrawer" aria-label="Selected Skincare Routine Bag">
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <div class="drawer-panel">
+    <div class="drawer-header">
+      <div>
+        <span class="eyebrow-text">DASHBOARD 4 HANDOFF</span>
+        <h3 class="drawer-title">Your Selected Routine</h3>
+      </div>
+      <button type="button" class="modal-close-btn" id="closeDrawerBtn" aria-label="Close routine bag">&times;</button>
+    </div>
+    <p class="drawer-sub">Selected essentials ready to transfer into <strong>Dashboard 4: Skincare Routine</strong>.</p>
+    <div class="drawer-items" id="routineDrawerItems"></div>
+    <div class="drawer-footer">
+      <div class="drawer-total">
+        <span>Selected Items</span>
+        <strong id="drawerTotalCount">0 items</strong>
+      </div>
+      <button type="button" class="btn btn-espresso btn-full" id="sendToRoutineBtn" disabled>
+        <span>Send Selection to Dashboard 4</span>
+        <span aria-hidden="true">&rarr;</span>
+      </button>
+      <p class="drawer-status" id="handoffStatusMsg" aria-live="polite"></p>
+    </div>
+  </div>
+</aside>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/recommendations.js') }}"></script>
+{% endblock %}

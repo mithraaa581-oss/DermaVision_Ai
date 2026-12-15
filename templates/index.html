@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DermaVision Face Scan</title>
+  <link rel="icon" type="image/x-icon" href="/static/img/favicon.ico">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header>
+      <p class="eyebrow">DERMAVISION AI</p>
+      <h1>Face scanning</h1>
+    </header>
+    {% if not session.get("username") %}
+    <div class="login-required" style="position: absolute; top: 20%; left: 50%; transform: translateX(-50%); text-align: center; color: #5A4636;">
+      <h3>Please sign in or create an account first</h3>
+      <p>You need an account to scan and track your progress.</p>
+      <button onclick="window.location.href='{{ url_for('login_page') }}'" style="margin-top: 15px; padding: 8px 16px; background: #5A4636; color: white; border: none; border-radius: 4px; cursor: pointer;">Sign in</button>
+    </div>
+    {% endif %}
+
+    <section class="camera-card">
+      <div class="video-wrap" id="videoWrap">
+        <video id="camera" autoplay playsinline muted></video>
+        <canvas id="overlay"></canvas>
+        <div class="scan-line"></div>
+      </div>
+
+      <div class="status-panel">
+        <div>
+          <span class="status-dot" id="statusDot"></span>
+          <strong id="statusText">Starting camera</strong>
+        </div>
+        <p id="guidanceText">Allow camera access to begin.</p>
+      </div>
+
+      <div class="angle-progress" aria-label="Scan progress">
+        <button class="angle-step active" data-angle="front">
+          <span>1</span><small>Front</small>
+        </button>
+        <button class="angle-step" data-angle="left">
+          <span>2</span><small>Left</small>
+        </button>
+        <button class="angle-step" data-angle="right">
+          <span>3</span><small>Right</small>
+        </button>
+      </div>
+
+      <button id="startButton" class="primary-button" type="button">Start face scan</button>
+    </section>
+
+    <section id="results" class="results-card" hidden>
+      <p class="eyebrow">SCAN COMPLETE</p>
+      <h2>Image observations</h2>
+      <div id="resultGrid" class="result-grid"></div>
+      <p class="disclaimer">
+        These experimental visual estimates cannot identify skin conditions or
+        replace advice from a qualified dermatologist.
+      </p>
+      <section id="routineSection" class="routine-section" hidden aria-labelledby="routineTitle">
+        <h3 id="routineTitle">Rule-based routine examples</h3>
+        <p>
+          Choose a brand from the examples image. Before products are shown,
+          answer the allergy question for each item. Check its current full
+          ingredient label; the image does not list every acid or ingredient.
+          “Not sure” excludes that item.
+        </p>
+        <p id="catalogSourceNote" class="catalog-source-note"></p>
+        <label for="brandSelect">Brand</label>
+        <select id="brandSelect">
+          <option value="">Choose a brand</option>
+        </select>
+        <div id="productQuestions" class="product-questions"></div>
+        <button id="recommendProductsButton" class="primary-button" type="button" disabled>
+          Show items with no reported allergy
+        </button>
+        <p id="recommendationMessage" class="recommendation-message" role="status" aria-live="polite"></p>
+        <ol id="recommendedProducts" class="recommended-products" hidden></ol>
+      </section>
+      <button id="restartButton" class="secondary-button" type="button">Scan again</button>
+    </section>
+
+    <section class="chat-card" aria-labelledby="chatTitle">
+      <p class="eyebrow">DERMAVISION ASSISTANT</p>
+      <h2 id="chatTitle">Ask a skincare question</h2>
+      <p class="chat-intro">
+        Get general skincare information with online search. The scan adds
+        experimental low/medium/high image observations as context.
+      </p>
+      <div id="chatMessages" class="chat-messages" role="log" aria-live="polite">
+        <p class="chat-empty">Your conversation will appear here.</p>
+      </div>
+      <form id="chatForm" class="chat-form">
+        <label class="visually-hidden" for="chatInput">Your skincare question</label>
+        <textarea
+          id="chatInput"
+          name="message"
+          rows="2"
+          maxlength="2000"
+          placeholder="Ask a skincare question..."
+          required
+        ></textarea>
+        <button id="chatSendButton" class="primary-button" type="submit">Send</button>
+      </form>
+      <p class="disclaimer">
+        Chat text is sent to Groq and its browser-search provider. Responses
+        are educational, may be inaccurate, and are not a diagnosis or a
+        substitute for professional care.
+      </p>
+    </section>
+  </main>
+
+  <script defer src="/static/app.js"></script>
+</body>
+</html>

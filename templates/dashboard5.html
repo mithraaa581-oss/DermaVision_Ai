@@ -1,0 +1,131 @@
+{% extends "base.html" %}
+{% block title %}DERMAVISIONAI — Progress Tracker{% endblock %}
+
+{% block content %}
+<div class="progress-page">
+  {% if not session.get("username") %}
+  <div class="container">
+    <div class="alert alert-info" style="margin: 20px auto; max-width: 460px; padding: 15px; border-radius: 8px; text-align: center;">
+      <strong>Your progress is private to your account.</strong><br>
+      <a href="{{ url_for('login_page') }}" style="color: #5A4636; text-decoration: underline;">Sign in to see your saved progress</a>
+    </div>
+  </div>
+  {% endif %}
+  <section class="page-hero">
+    <div class="container">
+      <span class="page-hero-eyebrow">PROGRESS TRACKER</span>
+      <h1 class="page-title">A quieter way to<br /><em>see change.</em></h1>
+      <p class="page-subtitle">
+        Every face scan and every completed routine step is stored here. Look for gentle trends over time — not day-to-day perfection.
+      </p>
+    </div>
+  </section>
+
+  <section class="container">
+    <div class="surface-card progress-hero-card">
+      <div class="score-ring" id="latestScoreRing" style="--score: 0;">
+        <div class="score-ring-value"><span id="latestScore">—</span><small>skin score</small></div>
+      </div>
+      <div class="progress-hero-copy">
+        <span class="section-kicker">LATEST READING</span>
+        <h2 id="latestHeadline">Your progress will appear here.</h2>
+        <p id="latestSummary">Run your first face scan to start a private progress record.</p>
+        <div class="progress-quick-stats">
+          <div class="mini-stat"><strong id="statLatestDelta">—</strong><span>Latest change</span></div>
+          <div class="mini-stat"><strong id="statTotalDelta">—</strong><span>Since first scan</span></div>
+          <div class="mini-stat"><strong id="statBest">—</strong><span>Best score</span></div>
+          <div class="mini-stat"><strong id="statAverage">—</strong><span>Average</span></div>
+          <div class="mini-stat"><strong id="statScans">0</strong><span>Scans saved</span></div>
+          <div class="mini-stat"><strong id="statStreak">0</strong><span>Routine streak</span></div>
+        </div>
+      </div>
+      <a href="{{ url_for('analysis_page') }}" class="btn btn-espresso">New face scan <span aria-hidden="true">&rarr;</span></a>
+    </div>
+
+    <div class="progress-grid">
+      <div class="surface-card--ivory chart-card">
+        <div class="chart-head">
+          <div>
+            <span class="section-kicker">IMPROVEMENT</span>
+            <h3>Change since your last scan</h3>
+          </div>
+          <div class="chart-legend">
+            <span><i class="chart-dot"></i>Improvement (points)</span>
+            <span><i class="chart-dot soft"></i>Baseline / no change</span>
+          </div>
+        </div>
+        <svg id="scoreChart" class="score-chart" viewBox="0 0 660 230" role="img" aria-label="Improvement compared with your previous scan"></svg>
+        <p class="soft-note" id="scoreChartNote" style="margin-top:10px;">Each point compares your new scan with the scan before it. This is a demo summary, not a medical measurement.</p>
+      </div>
+
+      <div class="surface-card--ivory chart-card">
+        <div class="chart-head">
+          <div>
+            <span class="section-kicker">DAILY RITUAL</span>
+            <h3>Last 7 days</h3>
+          </div>
+          <a href="{{ url_for('routine_page') }}" class="gold-link" style="font-size:0.76rem;">Open routine &rarr;</a>
+        </div>
+        <div class="progress-bar-list" id="completionBars">
+          <p class="soft-note">Loading your routine completion…</p>
+        </div>
+        <p class="soft-note" style="margin-top:12px;">Completion is based on the steps in your current routine and the checkboxes you mark each day.</p>
+      </div>
+    </div>
+
+    <div class="progress-extras">
+      <div class="surface-card--ivory badge-card">
+        <div class="chart-head">
+          <div>
+            <span class="section-kicker">RITUAL BADGES</span>
+            <h3>Seven days, one badge</h3>
+          </div>
+          <span class="match-counter" id="badgeCount">0 / 4</span>
+        </div>
+        <p class="soft-note" style="margin-bottom:14px;">Complete at least 70% of your routine on seven consecutive days to earn a badge. Four badges unlock the DermaVision enthusiast title.</p>
+        <div class="routine-badge-row" id="badgeRow"></div>
+        <div class="enthusiast-banner hidden" id="enthusiastBanner">
+          <span class="enthusiast-star" aria-hidden="true">&#10022;</span>
+          <div>
+            <strong id="enthusiastTitle">Enthusiast of DermaVision AI</strong>
+            <p>Four badges earned. Your consistency is the quiet luxury your skin remembers.</p>
+          </div>
+        </div>
+        <p class="soft-note" id="badgeNote" style="margin-top:14px;">Loading your badge progress…</p>
+      </div>
+
+      <div class="surface-card--ivory facts-card">
+        <div class="chart-head">
+          <div>
+            <span class="section-kicker">DID YOU KNOW?</span>
+            <h3>Skin facts worth keeping</h3>
+          </div>
+        </div>
+        <ul class="skin-fact-list" id="factList">
+          <li>Your skin is your largest organ — and it renews itself roughly every 28 days.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="surface-card--ivory timeline-card" id="timelineCard">
+      <div class="chart-head">
+        <div>
+          <span class="section-kicker">SCAN HISTORY</span>
+          <h3>Your readings</h3>
+        </div>
+        <span class="match-counter" id="timelineCount">—</span>
+      </div>
+      <div class="scan-timeline" id="scanTimeline"></div>
+      <div class="empty-card hidden" id="timelineEmpty">
+        <h3>No scans yet.</h3>
+        <p>Your first three-angle scan will appear here with its clarity score, skin type and saved thumbnail.</p>
+        <a href="{{ url_for('analysis_page') }}" class="btn btn-espresso">Run my first scan</a>
+      </div>
+    </div>
+  </section>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/progress.js') }}"></script>
+{% endblock %}

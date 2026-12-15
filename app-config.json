@@ -1,0 +1,7 @@
+{
+  "command": "python3 -u app.py",
+  "build_path": ".",
+  "stack": "python_3_13",
+  "memory": 1024,
+  "scripts": {}
+}

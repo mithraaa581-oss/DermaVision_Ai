@@ -1,0 +1,137 @@
+{% extends "base.html" %}
+{% block title %}DERMAVISIONAI — AI Skin Analysis{% endblock %}
+
+{% block content %}
+<div class="analysis-page">
+  <section class="page-hero">
+    <div class="container">
+      <span class="page-hero-eyebrow">AI SKIN ANALYSIS</span>
+      <h1 class="page-title">See your skin,<br /><em>gently.</em></h1>
+      <p class="page-subtitle">
+        A guided three-angle face scan reads visible surface patterns — bump-like texture, pores and shine — then turns them into a simple, non-medical skin profile you can use across your dashboards.
+      </p>
+    </div>
+  </section>
+
+  <section class="container" aria-labelledby="scanHeading">
+    <h2 id="scanHeading" class="visually-hidden">Face scan</h2>
+    <div class="scan-layout">
+      <div class="scan-camera-card" id="scanCameraCard">
+        <div class="video-wrap" id="videoWrap">
+          <video id="camera" autoplay playsinline muted></video>
+          <canvas id="overlay" aria-hidden="true"></canvas>
+          <div class="scan-frame-guide" aria-hidden="true"></div>
+          <div class="scan-line" aria-hidden="true"></div>
+          <span class="camera-overlay-label"><span class="status-dot" id="cameraDot"></span> LIVE CAMERA</span>
+        </div>
+
+        <div class="status-panel">
+          <div class="status-title-row">
+            <span class="status-dot" id="statusDot"></span>
+            <strong id="statusText">Starting camera</strong>
+          </div>
+          <p id="guidanceText">Allow camera access to begin.</p>
+        </div>
+
+        <div class="angle-progress" aria-label="Three-angle scan progress">
+          <button class="angle-step active" data-angle="front" type="button">
+            <span>1</span><small>Front</small>
+          </button>
+          <button class="angle-step" data-angle="left" type="button">
+            <span>2</span><small>Left</small>
+          </button>
+          <button class="angle-step" data-angle="right" type="button">
+            <span>3</span><small>Right</small>
+          </button>
+        </div>
+
+        <div class="scan-actions">
+          <button id="startButton" class="btn btn-espresso" type="button" disabled>Start face scan</button>
+          <button id="restartButton" class="ghost-button" type="button">Reset scan</button>
+        </div>
+      </div>
+
+      <aside class="scan-side" aria-label="How the face scan works">
+        <div class="surface-card scan-how-card">
+          <span class="section-kicker">HOW IT WORKS</span>
+          <h2 class="section-serif">A quiet, three-angle <em>ritual.</em></h2>
+          <ol class="scan-how-list">
+            <li>
+              <span class="scan-how-num">1</span>
+              <div>
+                <strong>Face the camera</strong>
+                <p>Keep your full face inside the guide. Soft, even light gives the clearest reading.</p>
+              </div>
+            </li>
+            <li>
+              <span class="scan-how-num">2</span>
+              <div>
+                <strong>Hold for three views</strong>
+                <p>The front view is analyzed; left and right turns confirm the scan. Hold still for each capture.</p>
+              </div>
+            </li>
+            <li>
+              <span class="scan-how-num">3</span>
+              <div>
+                <strong>Read your profile</strong>
+                <p>Findings become a simple skin profile, which then informs your recommendations and progress tracker.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+
+        <div class="surface-card--ivory scan-tips-card">
+          <h3>For the clearest read</h3>
+          <ul>
+            <li>Use soft daylight and avoid direct backlight.</li>
+            <li>Remove glasses and keep hair away from your face.</li>
+            <li>Use a clean, bare face if possible.</li>
+            <li>Hold the phone steady at eye level.</li>
+          </ul>
+        </div>
+
+        <p class="scan-privacy">
+          Your scan estimates are saved to this demo's local database so your profile, recommendations and progress tracker stay in sync. A small thumbnail is stored with each scan. This tool cannot diagnose a skin condition — always speak to a qualified dermatologist about persistent or concerning symptoms.
+        </p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="container scan-results" id="results" hidden aria-labelledby="resultsHeading">
+    <div class="results-head">
+      <div>
+        <span class="page-hero-eyebrow">SCAN COMPLETE</span>
+        <h2 id="resultsHeading" class="section-serif">Your skin <em>reading.</em></h2>
+      </div>
+      <span class="analysis-badge" id="saveBadge"><span class="badge-dot" aria-hidden="true"></span> <span id="saveBadgeText">Saving to your profile…</span></span>
+    </div>
+
+    <div class="score-card">
+      <div class="score-ring" id="scoreRing" style="--score: 0;">
+        <div class="score-ring-value"><span id="scoreValue">—</span><small>clarity score</small></div>
+      </div>
+      <div class="score-copy">
+        <h3 id="scoreHeadline">Reading your scan…</h3>
+        <p id="scoreSummary">Your experimental visual indicators will appear here.</p>
+        <div class="score-badges" id="scoreBadges"></div>
+      </div>
+    </div>
+
+    <div class="observation-grid" id="resultGrid"></div>
+
+    <p class="scan-disclaimer" id="scanDisclaimer">
+      These experimental visual estimates cannot identify skin conditions or replace advice from a qualified dermatologist.
+    </p>
+
+    <div class="results-actions">
+      <a href="{{ url_for('index') }}" class="btn btn-espresso">Find products for my skin <span aria-hidden="true">&rarr;</span></a>
+      <a href="{{ url_for('progress_page') }}" class="ghost-button">View my progress</a>
+      <button type="button" class="ghost-button" id="scanAgainButton">Scan again</button>
+    </div>
+  </section>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/skin-analysis.js') }}"></script>
+{% endblock %}

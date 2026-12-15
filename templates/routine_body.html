@@ -1,0 +1,179 @@
+<main class="container">
+      <!-- Editorial Header & Daily Routine Tracker -->
+      <section class="hero-banner">
+        <div>
+          <div class="hero-eyebrow">Personalized Ritual &amp; Visual Education</div>
+          <h1 class="dashboard-title">Your daily ritual, <em>guided step by step.</em></h1>
+          <p class="dashboard-subtitle">
+            Sequenced automatically from your selected products in Dashboard 3. Follow the interactive AI Skincare Instructor to see exact application moments, placement zones, and massage techniques.
+          </p>
+
+          <div class="hero-controls">
+            <div class="mode-switcher" role="tablist" aria-label="Routine Time of Day">
+              <button class="mode-btn active" id="btnAM" onclick="switchRoutineMode('AM')" role="tab" aria-selected="true">
+                ☀ Morning Ritual (AM)
+              </button>
+              <button class="mode-btn" id="btnPM" onclick="switchRoutineMode('PM')" role="tab" aria-selected="false">
+                ☾ Night Ritual (PM)
+              </button>
+            </div>
+
+            <button class="secondary-button" onclick="restartTutorial()">
+              ↺ Restart Lesson
+            </button>
+          </div>
+        </div>
+
+        <!-- Daily Routine Completion Tracker -->
+        <aside class="tracker-card" aria-label="Daily Routine Tracker">
+          <div class="tracker-header">
+            <span class="tracker-label">Daily Ritual Completion</span>
+            <span class="tracker-pct" id="dailyPctText">0%</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="dailyProgressBar"></div>
+          </div>
+          <div class="tracker-stats">
+            <div class="stat-box">
+              <span>Morning (AM)</span>
+              <strong id="amStatText">0 / 0 Done</strong>
+            </div>
+            <div class="stat-box">
+              <span>Night (PM)</span>
+              <strong id="pmStatText">0 / 0 Done</strong>
+            </div>
+            <div class="stat-box">
+              <span>Pending Today</span>
+              <strong id="pendingStatText">0 Steps</strong>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <!-- Main Two-Column Workspace -->
+      <section class="workspace-grid">
+        <!-- Left Column: Personalized AM/PM Routine Steps -->
+        <div class="panel-card">
+          <div class="section-header">
+            <div>
+              <div class="section-eyebrow" id="routineEyebrow">Morning Sequence</div>
+              <h2 class="section-heading" id="routineHeading">AM Skincare Order</h2>
+            </div>
+            <span class="pill-badge" id="stepCountBadge">0 Steps</span>
+          </div>
+
+          <div id="routineListContainer" class="routine-list"></div>
+
+          <!-- Routine Customization: Add Step -->
+          <form class="add-step-bar" onsubmit="handleAddCustomStep(event)">
+            <select class="custom-select" id="customCategorySelect" aria-label="Step Category">
+              <option value="Cleanser">1. Cleanser</option>
+              <option value="Toner">2. Toner</option>
+              <option value="Serum">3. Serum</option>
+              <option value="Moisturizer">4. Moisturizer</option>
+              <option value="Sunscreen">5. Sunscreen</option>
+            </select>
+            <input
+              type="text"
+              class="custom-input"
+              id="customProductNameInput"
+              placeholder="Add custom product to ritual..."
+              required
+            />
+            <button type="submit" class="secondary-button">+ Add Step</button>
+          </form>
+        </div>
+
+        <!-- Right Column: Featured Interactive AI Skincare Instructor -->
+        <aside class="instructor-panel" aria-label="AI Skincare Instructor">
+          <div class="instructor-top-bar">
+            <span class="rule-badge">✦ Rule-Based AI Skincare Instructor</span>
+            <span class="step-counter" id="instructorStepCounter">Step 1 of 4</span>
+          </div>
+
+          <div class="instructor-greeting" id="instructorGreeting">
+            Welcome to your morning skincare lesson. Click any moment on the visual stage below to observe how to apply your selected products in order.
+          </div>
+
+          <!-- Interactive Visual Moment Stage -->
+          <div
+            class="visual-stage"
+            id="visualStage"
+            onclick="cycleMoment()"
+            title="Click anywhere on the visual stage to advance to the next application moment"
+          >
+            <div class="stage-header">
+              <span class="moment-caption-pill" id="momentBadgeText">Moment 1 of 3 • Measure &amp; Dispense</span>
+              <button
+                type="button"
+                class="autoplay-btn"
+                id="autoplayToggleBtn"
+                onclick="event.stopPropagation(); toggleAutoPlay();"
+              >
+                ❚❚ Auto-Playing Moments
+              </button>
+            </div>
+
+            <div class="illustration-canvas" id="illustrationCanvas">
+              <!-- Dynamic SVG Visual Demonstration rendered by JS -->
+            </div>
+
+            <div class="moment-tabs" onclick="event.stopPropagation()">
+              <button type="button" class="moment-tab active" id="momentTab0" onclick="selectMoment(0)">
+                <span>Moment 01</span>
+                <strong id="momentTabLabel0">Dispense</strong>
+              </button>
+              <button type="button" class="moment-tab" id="momentTab1" onclick="selectMoment(1)">
+                <span>Moment 02</span>
+                <strong id="momentTabLabel1">Placement</strong>
+              </button>
+              <button type="button" class="moment-tab" id="momentTab2" onclick="selectMoment(2)">
+                <span>Moment 03</span>
+                <strong id="momentTabLabel2">Technique</strong>
+              </button>
+            </div>
+          </div>
+
+          <!-- Product-Specific Verified / General Guidance -->
+          <div class="guidance-box" id="guidanceBox">
+            <div class="guidance-title-row">
+              <h3 class="guidance-product-name" id="guideProductName">Select a Product</h3>
+              <span class="source-tag" id="guideSourceTag">General Guidance</span>
+            </div>
+            <p class="guidance-summary" id="guideInstructionText">
+              Choose a product from your routine list to start the visual application lesson.
+            </p>
+            <div class="guidance-meta-grid">
+              <div class="meta-pill-box">
+                <span>Quantity</span>
+                <strong id="guideQuantity">—</strong>
+              </div>
+              <div class="meta-pill-box">
+                <span>Wait / Absorption</span>
+                <strong id="guideWaitTime">—</strong>
+              </div>
+              <div class="meta-pill-box">
+                <span>Important Note</span>
+                <strong id="guideSafetyNote">—</strong>
+              </div>
+            </div>
+          </div>
+
+          <!-- Instructor Navigation & Mark Completed -->
+          <div class="instructor-footer">
+            <div class="nav-step-btns">
+              <button type="button" class="secondary-button" id="prevStepBtn" onclick="navigateStep(-1)">
+                ← Previous
+              </button>
+              <button type="button" class="secondary-button" id="nextStepBtn" onclick="navigateStep(1)">
+                Next →
+              </button>
+            </div>
+
+            <button type="button" class="complete-toggle-btn" id="markCompletedBtn" onclick="toggleCurrentStepCompleted()">
+              ✓ Mark Step Completed
+            </button>
+          </div>
+        </aside>
+      </section>
+    </main>

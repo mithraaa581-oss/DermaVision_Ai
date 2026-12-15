@@ -1,0 +1,13 @@
+.venv
+.git
+.gitignore
+__pycache__
+*.py[cod]
+.pytest_cache
+tests
+README.md
+.playwright-mcp
+data
+*.zip
+*.png
+test_runner.bat

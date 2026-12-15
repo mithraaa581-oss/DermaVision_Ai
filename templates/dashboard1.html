@@ -1,0 +1,166 @@
+{% extends "base.html" %}
+{% block title %}DERMAVISIONAI — User Profile{% endblock %}
+
+{% block content %}
+<div class="profile-page">
+  {% if not session.get("username") %}
+  <div class="alert alert-info" style="margin: 20px auto; max-width: 400px; padding: 15px; border-radius: 8px; text-align: center;">
+    <strong>Please sign in to view your profile.</strong><br>
+    <a href="{{ url_for('login_page') }}" style="color: #5A4636; text-decoration: underline;">Sign in or create an account</a>
+  </div>
+  {% else %}
+  <section class="page-hero">
+    <div class="container">
+      <span class="page-hero-eyebrow">USER PROFILE</span>
+      <h1 class="page-title">Your profile,<br /><em>considered.</em></h1>
+      <p class="page-subtitle">
+        The details you share shape every recommendation, routine and progress view. Update them any time — the entire dashboard stays in sync.
+      </p>
+    </div>
+  </section>
+
+  <section class="container">
+    <div class="profile-layout">
+      <div>
+        <div class="surface-card profile-summary-card">
+          <div class="profile-identity">
+            <div class="profile-avatar" id="profileAvatar">DV</div>
+            <div>
+              <span class="section-kicker">YOUR DERMAVISIONAI PROFILE</span>
+              <h2 id="profileNameHeading">{{ session.get("name", "DermaVisionAI User") }}</h2>
+              <p id="profileUsername">{{ session.get("username", "") }}</p>
+              <span class="profile-since" id="profileSince">MEMBER SINCE —</span>
+            </div>
+          </div>
+
+          <div class="profile-stat-row">
+            <div class="profile-stat">
+              <strong id="statScanCount">0</strong>
+              <span>Face scans</span>
+            </div>
+            <div class="profile-stat">
+              <strong id="statRoutineCount">0</strong>
+              <span>Routine steps</span>
+            </div>
+            <div class="profile-stat">
+              <strong id="statStreak">0</strong>
+              <span>Day streak</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="surface-card profile-form-card" style="margin-top:20px;">
+          <span class="section-kicker">EDIT YOUR DETAILS</span>
+          <h2 class="form-section-title">A little more about you.</h2>
+          <p class="soft-note">Saved privately in your own database and shown only to this account. Your username is permanent so your scans and progress are never lost.</p>
+
+          <form id="profileForm">
+            <div class="field-grid">
+              <div class="field">
+                <label for="profileName">Full name</label>
+                <input type="text" id="profileName" name="name" maxlength="80" placeholder="Your name" value="{{ session.get("name", "") }}" required />
+              </div>
+              <div class="field">
+                <label for="profileUsernameInput">Username</label>
+                <input type="text" id="profileUsernameInput" name="username" maxlength="24" value="{{ session.get("username", "") }}" readonly title="Your username selects this account's private database and cannot be changed." />
+              </div>
+              <div class="field">
+                <label for="profileSkinType">Skin type</label>
+                <select id="profileSkinType" name="skin_type">
+                  <option value="Normal">Normal</option>
+                  <option value="Dry">Dry</option>
+                  <option value="Oily">Oily</option>
+                  <option value="Combination">Combination</option>
+                  <option value="Sensitive">Sensitive</option>
+                  <option value="Normal to Dry">Normal to Dry</option>
+                  <option value="Normal to Oily">Normal to Oily</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="profileBudget">Comfortable budget</label>
+                <select id="profileBudget" name="budget">
+                  <option value="Affordable">Affordable (under ₹500)</option>
+                  <option value="Moderate">Moderate (₹500–₹2,499)</option>
+                  <option value="Premium">Premium (₹2,500+)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field full" style="margin-top:18px;">
+              <label>Skin concerns</label>
+              <div class="chip-group" id="concernChips">
+                {% for concern in ['Acne','Blemishes','Blackheads','Whiteheads','Dryness','Oiliness','Sensitivity','Pigmentation','Dullness','Dehydration','Texture','Enlarged Pores','Fine Lines','Sun Protection','Barrier Repair'] %}
+                <button type="button" class="chip" data-concern="{{ concern }}">{{ concern }}</button>
+                {% endfor %}
+              </div>
+            </div>
+
+            <div class="field full" style="margin-top:16px;">
+              <label>Preferences</label>
+              <div class="chip-group" id="preferenceChips">
+                {% for preference in ['Fragrance-Free','Barrier-Safe','Vegan','Cruelty-Free','Dermatologist-Tested','Natural & Herbal','Science-Backed','Budget-Conscious'] %}
+                <button type="button" class="chip" data-preference="{{ preference }}">{{ preference }}</button>
+                {% endfor %}
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-espresso" id="saveProfileButton">Save profile</button>
+              <span class="form-status" id="profileStatus" role="status" aria-live="polite"></span>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <aside>
+        <div class="surface-card--ivory skin-snapshot-card">
+          <div class="snapshot-head">
+            <div>
+              <span class="section-kicker">SKIN SNAPSHOT</span>
+              <h2 class="section-serif" style="margin-top:4px;">Your latest <em>reading.</em></h2>
+            </div>
+            <span class="analysis-badge pending" id="snapshotBadge"><span class="badge-dot"></span><span>No scan</span></span>
+          </div>
+
+          <div class="snapshot-list" id="snapshotList">
+            <div class="snapshot-row"><span>Skin type</span><strong>—</strong></div>
+            <div class="snapshot-row"><span>Clarity score</span><strong>—</strong></div>
+            <div class="snapshot-row"><span>Last scan</span><strong>—</strong></div>
+            <div class="snapshot-row"><span>Key concerns</span><strong>—</strong></div>
+          </div>
+
+          <div class="snapshot-cta">
+            <a href="{{ url_for('analysis_page') }}" class="btn btn-espresso btn-small">Run a face scan</a>
+            <a href="{{ url_for('progress_page') }}" class="ghost-button btn-small">Progress tracker</a>
+          </div>
+        </div>
+
+        <div class="surface-card--ivory quick-links-card" style="margin-top:20px;">
+          <span class="section-kicker">YOUR DASHBOARD</span>
+          <a class="quick-link" href="{{ url_for('index') }}">
+            <div><strong>Product Recommendations</strong><br /><span>Search the Top 100 brand edit</span></div>
+            <span aria-hidden="true">&rarr;</span>
+          </a>
+          <a class="quick-link" href="{{ url_for('routine_page') }}">
+            <div><strong>Skincare Routine</strong><br /><span>Follow your AM &amp; PM ritual</span></div>
+            <span aria-hidden="true">&rarr;</span>
+          </a>
+          <a class="quick-link" href="{{ url_for('progress_page') }}">
+            <div><strong>Progress Tracker</strong><br /><span>Scores, completion and history</span></div>
+            <span aria-hidden="true">&rarr;</span>
+          </a>
+        </div>
+
+        <p class="soft-note" style="margin-top:16px;padding:0 4px;">
+          DermaVisionAI is an educational demo. Scan results are experimental visual estimates and are not a medical diagnosis. Always confirm product ingredients and speak to a qualified dermatologist about persistent concerns.
+        </p>
+      </aside>
+    </div>
+  </section>
+  {% endif %}
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/profile.js') }}"></script>
+{% endblock %}

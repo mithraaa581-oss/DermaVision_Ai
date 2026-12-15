@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#EFE3D3" />
+  <title>{% block title %}DERMAVISIONAI{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/theme.css') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/chat-widget.css') }}" />
+  <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='img/favicon.ico') }}" />
+  {% block head %}{% endblock %}
+</head>
+<body data-page="{{ active|default('') }}" data-authenticated="{{ 'true' if session.get('username') else 'false' }}" data-user="{{ session.get('username', '') }}">
+  <div class="editorial-ribbon">
+    <span>A MORE CONSIDERED APPROACH TO EVERYDAY SKINCARE</span>
+    <span class="ribbon-dot" aria-hidden="true">&#10022;</span>
+    <span>PERSONALIZED WITH CARE</span>
+  </div>
+
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="{{ url_for('index') }}" class="brand-logo" aria-label="DermaVisionAI Home">
+        <span class="brand-emblem" aria-hidden="true">
+          <svg width="30" height="30" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M18 5C15 11 14 16 18 27C22 16 21 11 18 5Z" stroke="#5A4636" stroke-width="1.35" stroke-linejoin="round"/>
+            <path d="M18 27C12 23 8 18 9 11C14 13 17 18 18 27Z" stroke="#5A4636" stroke-width="1.35" stroke-linejoin="round"/>
+            <path d="M18 27C24 23 28 18 27 11C22 13 19 18 18 27Z" stroke="#5A4636" stroke-width="1.35" stroke-linejoin="round"/>
+            <path d="M18 27C10 26 5 22 5 17C10 17 15 21 18 27Z" stroke="#9B7F55" stroke-width="1.2" stroke-linejoin="round"/>
+            <path d="M18 27C26 26 31 22 31 17C26 17 21 21 18 27Z" stroke="#9B7F55" stroke-width="1.2" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="brand-wordmark">DERMAVISIONAI</span>
+      </a>
+
+      <nav class="primary-nav" id="primaryNav" aria-label="Dashboard Navigation">
+        <ul class="nav-list">
+          <li><a href="{{ url_for('profile_page') }}" class="nav-link {{ 'active' if active == 'dashboard1' }}">User Profile</a></li>
+          <li><a href="{{ url_for('analysis_page') }}" class="nav-link {{ 'active' if active == 'dashboard2' }}">AI Skin Analysis</a></li>
+          <li><a href="{{ url_for('index') }}" class="nav-link {{ 'active' if active == 'dashboard3' }}">Product Recommendations</a></li>
+          <li><a href="{{ url_for('routine_page') }}" class="nav-link {{ 'active' if active == 'dashboard4' }}">Skincare Routine</a></li>
+          <li><a href="{{ url_for('progress_page') }}" class="nav-link {{ 'active' if active == 'dashboard5' }}">Progress Tracker</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        {% if session.get("username") %}
+        <a href="{{ url_for('api_logout') }}" class="header-logout-link" aria-label="Log out" title="Log out">Log out</a>
+        <a href="{{ url_for('profile_page') }}" class="avatar-icon-btn" id="headerAvatarLink" aria-label="Open your profile" title="Open your profile">
+          <span id="headerAvatarInitials">{{ session.get("name", "User")[:2].upper() }}</span>
+        </a>
+        {% else %}
+        <a href="{{ url_for('login_page') }}" class="avatar-icon-btn" id="headerLoginLink" aria-label="Sign in" title="Sign in">
+          <span id="headerAvatarInitials">Log In</span>
+        </a>
+        {% endif %}
+
+        <a href="{{ url_for('routine_page') }}" class="circle-icon-btn cart-btn" id="headerRoutineLink" aria-label="Open selected routine" title="Selected routine">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 7h12l1 13H5L6 7z"></path>
+            <path d="M9 7V5a3 3 0 0 1 6 0v2"></path>
+          </svg>
+          <span class="cart-badge" id="routineCountBadge">0</span>
+        </a>
+
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="page-main">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-wordmark">DERMAVISIONAI</span>
+        <p>Personalized skincare, considered. An educational demo — not a medical diagnosis.</p>
+      </div>
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <a href="{{ url_for('profile_page') }}">Profile</a>
+        <a href="{{ url_for('analysis_page') }}">Skin Analysis</a>
+        <a href="{{ url_for('index') }}">Recommendations</a>
+        <a href="{{ url_for('routine_page') }}">Routine</a>
+        <a href="{{ url_for('progress_page') }}">Progress</a>
+      </nav>
+      <p class="footer-note">Product prices are indicative. Confirm the current pack and ingredient list with the brand.</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="{{ url_for('static', filename='js/site.js') }}"></script>
+  {% block scripts %}{% endblock %}
+  <script src="{{ url_for('static', filename='js/chat-widget.js') }}"></script>
+</body>
+</html>

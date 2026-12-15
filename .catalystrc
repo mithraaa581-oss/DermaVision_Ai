@@ -1,0 +1,47 @@
+{
+  "defaults": {
+    "project": 1
+  },
+  "actives": {
+    "project": 1,
+    "env": 1
+  },
+  "projects": [
+    {
+      "idx": 1,
+      "id": "101881000000013050",
+      "name": "DermaVisionAI",
+      "domain": {
+        "id": "50047975474",
+        "name": "dermavisionai-60097547951.development"
+      },
+      "timezone": "Asia/Kolkata",
+      "env": [
+        {
+          "idx": 1,
+          "id": "60097547951",
+          "name": "Development",
+          "type": 3
+        }
+      ]
+    },
+    {
+      "idx": 2,
+      "id": "101881000000037008",
+      "name": "DermaVisionAIbyM4",
+      "domain": {
+        "id": "50048195332",
+        "name": "dermavisionaibym4-60097547951.development"
+      },
+      "timezone": "Asia/Kolkata",
+      "env": [
+        {
+          "idx": 1,
+          "id": "60097547951",
+          "name": "Development",
+          "type": 3
+        }
+      ]
+    }
+  ]
+}

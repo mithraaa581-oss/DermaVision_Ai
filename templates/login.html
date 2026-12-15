@@ -1,0 +1,385 @@
+{% extends "base.html" %}
+{% block title %}DermaVisionAI — Sign in{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <span class="page-hero-eyebrow">PRIVATE, PERSONAL ACCESS</span>
+    <h1 class="page-title">Sign in to<br /><em>DermaVisionAI.</em></h1>
+    <p class="page-subtitle">
+      Your username and password unlock your own private database. The same username always brings back your scans, routine and progress.
+    </p>
+  </div>
+</section>
+
+<section class="container">
+  <div class="surface-card profile-form-card auth-card">
+    <div class="auth-tabs" role="tablist" aria-label="Account access">
+      <button type="button" class="auth-tab is-active" id="tabSignIn" role="tab" aria-selected="true" aria-controls="panelSignIn" data-panel="signin">Sign in</button>
+      <button type="button" class="auth-tab" id="tabSignUp" role="tab" aria-selected="false" aria-controls="panelSignUp" data-panel="signup">Create account</button>
+    </div>
+
+    <!-- Sign in --------------------------------------------------------- -->
+    <div id="panelSignIn" class="auth-panel" role="tabpanel" aria-labelledby="tabSignIn">
+      <span class="section-kicker">WELCOME BACK</span>
+      <h2 class="form-section-title">Sign in to your account.</h2>
+      <p class="soft-note">
+        Every username has its own private database, so only you can see your saved scans and progress.
+      </p>
+
+      <form id="signInForm" novalidate>
+        <div class="field">
+          <label for="signInUsername">Username</label>
+          <input type="text" id="signInUsername" name="username" maxlength="24" placeholder="your-username" autocomplete="username" autocapitalize="none" spellcheck="false" required />
+        </div>
+        <div class="field" style="margin-top:16px;">
+          <label for="signInPassword">Password</label>
+          <input type="password" id="signInPassword" name="password" maxlength="128" placeholder="Your password" autocomplete="current-password" required />
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-espresso" id="signInButton">Sign in</button>
+          <button type="button" class="link-button" id="forgotPasswordButton">Forgot password?</button>
+          <span class="form-status" id="signInStatus" role="status" aria-live="polite"></span>
+        </div>
+      </form>
+    </div>
+
+    <!-- Create account -------------------------------------------------- -->
+    <div id="panelSignUp" class="auth-panel" hidden role="tabpanel" aria-labelledby="tabSignUp">
+      <span class="section-kicker">NEW HERE</span>
+      <h2 class="form-section-title">Create your private account.</h2>
+      <p class="soft-note">
+        Usernames are unique. A security question lets you reset your password later without an email address.
+      </p>
+
+      <form id="signUpForm" novalidate>
+        <div class="field-grid">
+          <div class="field">
+            <label for="signUpUsername">Username</label>
+            <input type="text" id="signUpUsername" name="username" maxlength="24" minlength="3" placeholder="3–24 letters or numbers" autocomplete="username" autocapitalize="none" spellcheck="false" required />
+          </div>
+          <div class="field">
+            <label for="signUpName">Full name (optional)</label>
+            <input type="text" id="signUpName" name="name" maxlength="80" placeholder="Your name" autocomplete="name" />
+          </div>
+          <div class="field">
+            <label for="signUpPassword">Password</label>
+            <input type="password" id="signUpPassword" name="password" maxlength="128" minlength="8" placeholder="At least 8 characters" autocomplete="new-password" required />
+          </div>
+          <div class="field">
+            <label for="signUpConfirm">Confirm password</label>
+            <input type="password" id="signUpConfirm" name="confirm" maxlength="128" minlength="8" placeholder="Repeat your password" autocomplete="new-password" required />
+          </div>
+        </div>
+
+        <div class="field" style="margin-top:16px;">
+          <label for="signUpQuestion">Security question</label>
+          <select id="signUpQuestion" name="question" required>
+            {% for question in security_questions %}
+            <option value="{{ question }}">{{ question }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="field" style="margin-top:16px;">
+          <label for="signUpAnswer">Security answer</label>
+          <input type="text" id="signUpAnswer" name="answer" maxlength="120" placeholder="A word or short phrase you will remember" autocomplete="off" required />
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-espresso" id="signUpButton">Create account</button>
+          <span class="form-status" id="signUpStatus" role="status" aria-live="polite"></span>
+        </div>
+      </form>
+    </div>
+
+    <!-- Forgot password ------------------------------------------------- -->
+    <div id="panelForgot" class="auth-panel" hidden role="tabpanel" aria-label="Reset password">
+      <span class="section-kicker">RESET PASSWORD</span>
+      <h2 class="form-section-title">Recover your account.</h2>
+      <p class="soft-note">
+        Enter your username, answer your security question, and choose a new password.
+      </p>
+
+      <form id="findAccountForm" novalidate>
+        <div class="field">
+          <label for="resetUsername">Username</label>
+          <input type="text" id="resetUsername" name="username" maxlength="24" placeholder="your-username" autocomplete="username" autocapitalize="none" spellcheck="false" required />
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-espresso" id="findAccountButton">Find my question</button>
+          <button type="button" class="link-button" id="backToSignInButton">Back to sign in</button>
+          <span class="form-status" id="findAccountStatus" role="status" aria-live="polite"></span>
+        </div>
+      </form>
+
+      <form id="resetPasswordForm" hidden novalidate>
+        <div class="auth-question" id="resetQuestionBox" role="status" aria-live="polite"></div>
+        <div class="field" style="margin-top:16px;">
+          <label for="resetAnswer">Security answer</label>
+          <input type="text" id="resetAnswer" name="answer" maxlength="120" placeholder="Your answer" autocomplete="off" required />
+        </div>
+        <div class="field-grid" style="margin-top:16px;">
+          <div class="field">
+            <label for="resetPassword">New password</label>
+            <input type="password" id="resetPassword" name="password" maxlength="128" minlength="8" placeholder="At least 8 characters" autocomplete="new-password" required />
+          </div>
+          <div class="field">
+            <label for="resetConfirm">Confirm new password</label>
+            <input type="password" id="resetConfirm" name="confirm" maxlength="128" minlength="8" placeholder="Repeat the password" autocomplete="new-password" required />
+          </div>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-espresso" id="resetPasswordButton">Set new password</button>
+          <button type="button" class="link-button" id="resetBackButton">Use a different username</button>
+          <span class="form-status" id="resetStatus" role="status" aria-live="polite"></span>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  (function () {
+    'use strict';
+
+    const panels = {
+      signin: document.getElementById('panelSignIn'),
+      signup: document.getElementById('panelSignUp'),
+      forgot: document.getElementById('panelForgot'),
+    };
+    const tabs = [...document.querySelectorAll('.auth-tab')];
+    if (!panels.signin) return;
+
+    const signInForm = document.getElementById('signInForm');
+    const signUpForm = document.getElementById('signUpForm');
+    const signInStatus = document.getElementById('signInStatus');
+    const signUpStatus = document.getElementById('signUpStatus');
+    const findAccountStatus = document.getElementById('findAccountStatus');
+    const resetStatus = document.getElementById('resetStatus');
+    const findAccountForm = document.getElementById('findAccountForm');
+    const resetPasswordForm = document.getElementById('resetPasswordForm');
+    const resetQuestionBox = document.getElementById('resetQuestionBox');
+
+    let resetUsername = '';
+
+    function setStatus(element, message, isError) {
+      if (!element) return;
+      element.textContent = message || '';
+      element.classList.toggle('is-error', Boolean(isError));
+    }
+
+    function setBusy(button, busy, busyLabel) {
+      if (!button) return;
+      if (busy) {
+        button.dataset.originalLabel = button.textContent;
+        button.textContent = busyLabel;
+        button.disabled = true;
+      } else {
+        button.textContent = button.dataset.originalLabel || button.textContent;
+        button.disabled = false;
+      }
+    }
+
+    async function postJSON(url, body) {
+      const response = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body),
+      });
+      const data = await response.json().catch(() => null);
+      if (!response.ok) {
+        const error = new Error((data && data.error) || 'Something went wrong. Please try again.');
+        error.status = response.status;
+        error.data = data;
+        throw error;
+      }
+      return data || {};
+    }
+
+    function showPanel(name) {
+      Object.entries(panels).forEach(([key, panel]) => {
+        if (panel) panel.hidden = key !== name;
+      });
+      tabs.forEach((tab) => {
+        const active = tab.dataset.panel === name;
+        tab.classList.toggle('is-active', active);
+        tab.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+      const firstInput = panels[name] && panels[name].querySelector('input, select');
+      if (firstInput) firstInput.focus();
+    }
+
+    function goAfterAuth(result, notice) {
+      window.sessionStorage.setItem('dermaVisionLoginNotice', notice);
+      const next = new URLSearchParams(window.location.search).get('next');
+      const safeNext = next && next.startsWith('/') && !next.startsWith('//') ? next : '/profile';
+      window.location.href = safeNext;
+    }
+
+    /* Sign in --------------------------------------------------------- */
+    signInForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const username = document.getElementById('signInUsername').value.trim();
+      const password = document.getElementById('signInPassword').value;
+      const button = document.getElementById('signInButton');
+      if (!username || !password) {
+        setStatus(signInStatus, 'Enter your username and password.', true);
+        return;
+      }
+      setStatus(signInStatus, '');
+      setBusy(button, true, 'Signing in…');
+      try {
+        const result = await postJSON('/api/auth/login', { username, password });
+        const notice = result.saved_scans > 0
+          ? 'Welcome back — ' + result.saved_scans + ' saved scan' +
+            (result.saved_scans === 1 ? '' : 's') + ' restored.'
+          : 'Welcome back, ' + (result.name || username) + '.';
+        goAfterAuth(result, notice);
+      } catch (error) {
+        setStatus(signInStatus, error.message, true);
+        setBusy(button, false);
+      }
+    });
+
+    /* Create account -------------------------------------------------- */
+    signUpForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const username = document.getElementById('signUpUsername').value.trim();
+      const name = document.getElementById('signUpName').value.trim();
+      const password = document.getElementById('signUpPassword').value;
+      const confirm = document.getElementById('signUpConfirm').value;
+      const question = document.getElementById('signUpQuestion').value;
+      const answer = document.getElementById('signUpAnswer').value.trim();
+      const button = document.getElementById('signUpButton');
+
+      if (!/^[A-Za-z0-9._-]{3,24}$/.test(username)) {
+        setStatus(signUpStatus, 'Use 3–24 letters, numbers, dots, dashes or underscores for the username.', true);
+        return;
+      }
+      if (password.length < 8) {
+        setStatus(signUpStatus, 'Use at least 8 characters for your password.', true);
+        return;
+      }
+      if (password !== confirm) {
+        setStatus(signUpStatus, 'The two passwords do not match.', true);
+        return;
+      }
+      if (!answer) {
+        setStatus(signUpStatus, 'Add a security answer.', true);
+        return;
+      }
+
+      setStatus(signUpStatus, '');
+      setBusy(button, true, 'Creating…');
+      try {
+        const result = await postJSON('/api/auth/register', {
+          username, name, password, question, answer,
+        });
+        goAfterAuth(result, 'Account created. This username now has its own private database.');
+      } catch (error) {
+        if (error.status === 409) {
+          showPanel('signin');
+          setStatus(signInStatus, error.message, true);
+          document.getElementById('signInUsername').value = username;
+        } else {
+          setStatus(signUpStatus, error.message, true);
+        }
+        setBusy(button, false);
+      }
+    });
+
+    /* Forgot password ------------------------------------------------- */
+    function showResetStep(question) {
+      document.getElementById('findAccountForm').hidden = true;
+      resetPasswordForm.hidden = false;
+      resetQuestionBox.textContent = question;
+      document.getElementById('resetAnswer').focus();
+    }
+
+    function showFindStep() {
+      resetPasswordForm.hidden = true;
+      document.getElementById('findAccountForm').hidden = false;
+      resetQuestionBox.textContent = '';
+      document.getElementById('resetAnswer').value = '';
+      document.getElementById('resetPassword').value = '';
+      document.getElementById('resetConfirm').value = '';
+      setStatus(resetStatus, '');
+      setStatus(findAccountStatus, '');
+      document.getElementById('resetUsername').focus();
+    }
+
+    findAccountForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const username = document.getElementById('resetUsername').value.trim();
+      const button = document.getElementById('findAccountButton');
+      if (!username) {
+        setStatus(findAccountStatus, 'Enter your username.', true);
+        return;
+      }
+      setStatus(findAccountStatus, '');
+      setBusy(button, true, 'Looking…');
+      try {
+        const data = await postJSON('/api/auth/recovery-question', { username });
+        resetUsername = data.username || username;
+        showResetStep(data.question || 'Security question');
+      } catch (error) {
+        setStatus(findAccountStatus, error.message, true);
+      } finally {
+        setBusy(button, false);
+      }
+    });
+
+    resetPasswordForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const answer = document.getElementById('resetAnswer').value.trim();
+      const password = document.getElementById('resetPassword').value;
+      const confirm = document.getElementById('resetConfirm').value;
+      const button = document.getElementById('resetPasswordButton');
+      if (!answer) {
+        setStatus(resetStatus, 'Enter your security answer.', true);
+        return;
+      }
+      if (password.length < 8) {
+        setStatus(resetStatus, 'Use at least 8 characters for your new password.', true);
+        return;
+      }
+      if (password !== confirm) {
+        setStatus(resetStatus, 'The two passwords do not match.', true);
+        return;
+      }
+      setStatus(resetStatus, '');
+      setBusy(button, true, 'Saving…');
+      try {
+        await postJSON('/api/auth/reset-password', {
+          username: resetUsername, answer, password,
+        });
+        showFindStep();
+        showPanel('signin');
+        document.getElementById('signInUsername').value = resetUsername;
+        document.getElementById('signInPassword').value = '';
+        setStatus(signInStatus, 'Password updated. Sign in with your new password.');
+      } catch (error) {
+        setStatus(resetStatus, error.message, true);
+      } finally {
+        setBusy(button, false);
+      }
+    });
+
+    /* Wiring ---------------------------------------------------------- */
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        if (tab.dataset.panel === 'forgot') showFindStep();
+        showPanel(tab.dataset.panel);
+      });
+    });
+    document.getElementById('forgotPasswordButton').addEventListener('click', () => {
+      showFindStep();
+      showPanel('forgot');
+    });
+    document.getElementById('backToSignInButton').addEventListener('click', () => showPanel('signin'));
+    document.getElementById('resetBackButton').addEventListener('click', showFindStep);
+  })();
+</script>
+{% endblock %}
